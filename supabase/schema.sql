@@ -86,6 +86,10 @@ drop policy if exists "photos bucket delete" on storage.objects;
 create policy "photos bucket delete" on storage.objects for delete
   using (bucket_id = 'photos' and public.is_member());
 
+drop policy if exists "photos bucket update" on storage.objects;
+create policy "photos bucket update" on storage.objects for update
+  using (bucket_id = 'photos' and public.is_member());
+
 -- 7. Live updates ------------------------------------------------------------
 do $$ begin
   alter publication supabase_realtime add table public.projects;
@@ -93,6 +97,13 @@ exception when others then null; end $$;
 do $$ begin
   alter publication supabase_realtime add table public.photos;
 exception when others then null; end $$;
+
+-- 7b. Table access for signed-in users (rules above still decide which rows)
+grant usage on schema public to anon, authenticated;
+grant select on public.members to authenticated;
+grant select, insert, update, delete on public.projects, public.photos to authenticated;
+grant select, insert, update on public.profiles to authenticated;
+grant execute on function public.is_member() to authenticated;
 
 -- 8. YOUR FAMILY: replace these with the real login emails -------------------
 insert into public.members (email, name) values
