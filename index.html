@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Greeneras Photos</title>
+<meta name="description" content="Job photo documentation for the Greeneras crew.">
+<meta name="theme-color" content="#1b1c1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Greeneras">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script src="lib/supabase.js"></script>
+</head>
+<body>
+
+<!-- Sign in -->
+<section id="s-login" class="screen hide">
+  <div class="login">
+    <img src="icons/icon-192.png" alt="" width="72" height="72">
+    <h1>Greeneras Photos</h1>
+    <p class="mute">Sign in with the email your crew lead added.</p>
+    <form id="lf">
+      <input id="l-email" type="email" autocomplete="email" placeholder="Email" required aria-label="Email">
+      <input id="l-pass" type="password" autocomplete="current-password" placeholder="Password" required minlength="6" aria-label="Password">
+      <button class="pri" type="submit" id="l-go">Sign in</button>
+      <button type="button" id="l-new" class="link">First time? Create your account</button>
+      <p id="l-msg" class="msg"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Ask for a display name -->
+<section id="s-name" class="screen hide">
+  <div class="login">
+    <h1>What should the crew call you?</h1>
+    <form id="nf">
+      <input id="n-name" placeholder="Your name" required maxlength="40" aria-label="Your name">
+      <button class="pri" type="submit">Continue</button>
+    </form>
+  </div>
+</section>
+
+<!-- Not on the list -->
+<section id="s-denied" class="screen hide">
+  <div class="login">
+    <h1>Almost there</h1>
+    <p>Your account works, but <b id="d-email"></b> isn't on the Greeneras list yet. Ask Julian to add it, then tap Try again.</p>
+    <button class="pri" id="d-retry">Try again</button>
+    <button class="link" id="d-out">Sign out</button>
+  </div>
+</section>
+
+<!-- App -->
+<div id="s-app" class="hide">
+  <header>
+    <div class="top">
+      <img src="icons/icon-192.png" alt="" width="32" height="32" class="logo">
+      <h1>Greeneras</h1>
+      <span id="sync" class="sync"></span>
+      <button id="menu" class="icon" aria-label="Account">☰</button>
+    </div>
+    <nav role="tablist">
+      <button role="tab" id="t-projects" aria-selected="true">Projects</button>
+      <button role="tab" id="t-feed" aria-selected="false">All photos</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="v-projects">
+      <div class="bar">
+        <input id="q" type="search" placeholder="Search jobs or addresses" aria-label="Search projects">
+        <button class="pri" id="newp">+ New job</button>
+      </div>
+      <div id="plist"></div>
+    </section>
+
+    <section id="v-project" class="hide">
+      <button id="back" class="ghost">← Jobs</button>
+      <h2 id="pname"></h2>
+      <div id="paddr" class="mute"></div>
+      <div class="acts">
+        <button id="upl">Upload</button>
+        <button id="cmp">Before / after</button>
+        <button id="pdf">PDF report</button>
+        <button id="pedit">Edit</button>
+      </div>
+      <div id="cmphint" class="hint hide">Tap the <b>before</b> photo, then the <b>after</b> photo. <button id="cmpx" class="ghost">Cancel</button></div>
+      <div id="pgrid"></div>
+    </section>
+
+    <section id="v-feed" class="hide">
+      <div class="bar"><input id="fq" type="search" placeholder="Search notes, tags, jobs, people" aria-label="Search photos"></div>
+      <div id="fgrid"></div>
+    </section>
+  </main>
+
+  <button id="fab" class="fab" aria-label="Take photo">
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13" r="4"/></svg>
+  </button>
+  <input id="fcam" type="file" accept="image/*" capture="environment" class="hide">
+  <input id="fupl" type="file" accept="image/*" multiple class="hide">
+</div>
+
+<div id="ov" class="ov hide" role="dialog" aria-modal="true"></div>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
